@@ -88,7 +88,6 @@ def main_pipeline(raw_text,
                   pos_tags_list = "no_pos",
                   tokenized_output = False,
                   **kwargs):
-
     clean_text = regex_cleaner(raw_text, **kwargs)
     tokenized_text = nltk.tokenize.word_tokenize(clean_text)
 
