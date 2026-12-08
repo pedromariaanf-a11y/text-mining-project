@@ -2,4 +2,8 @@ version01 - slop submission
 
 version02 - tfidf + logisticregression(c=1, class_weight=balanced, max_iter=1000) 
 
-version03 - version02 + title data
+version03 - version02 + title data   - best 
+
+version04 - version03 + no_stopwords=False
+
+version05 - title + tfidf + logisticregression(c=2.0, class_weight=None, max_iter=1000) + oof macro-f1 class multipliers
