@@ -2,8 +2,15 @@ version01 - slop submission
 
 version02 - tfidf + logisticregression(c=1, class_weight=balanced, max_iter=1000) 
 
-version03 - version02 + title data   - best 
+version03 - version02 + title data    
 
 version04 - version03 + no_stopwords=False
 
-version05 - title + tfidf + logisticregression(c=2.0, class_weight=None, max_iter=1000) + oof macro-f1 class multipliers
+version05 - title + tfidf + logisticregression(c=2.0, class_weight=None, max_iter=1000) + 
+            oof macro-f1 class multipliers   - best
+
+version06 - version05 + SelectKBest(chi2, k=100,000); Macro F1 slightly lower than version05 (under evaluation)
+
+version07* (not submitted) - version05 setup + lemmatized=False 
+
+version07 - version05 preprocessing + LinearSVC (C=[0.5, 1.0, 2.0], class_weight=[None, 'balanced'], max_iter=5000); 3-fold stratified CV; no OOF probability multipliers
