@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 from collections import defaultdict, Counter
-from tqdm import tqdm
+from functools import lru_cache
 from unidecode import unidecode
 from nltk.tokenize.treebank import TreebankWordDetokenizer
 
@@ -66,11 +66,20 @@ def regex_cleaner(raw_text,
     return clean_text
 
 
-def lemmatize_all(token, list_pos=["n","v","a","r","s"]): 
-    wordnet_lem = nltk.stem.WordNetLemmatizer()
-    for arg in list_pos:
-        token = wordnet_lem.lemmatize(token, arg)
+_WORDNET_LEMMATIZER = nltk.stem.WordNetLemmatizer()
+
+
+@lru_cache(maxsize=250_000)
+def _lemmatize_cached(token, list_pos):
+    for pos in list_pos:
+        token = _WORDNET_LEMMATIZER.lemmatize(token, pos)
     return token
+
+
+def lemmatize_all(token, list_pos=("n", "v", "a", "r", "s")):
+    # Cache repeated lyric tokens; the returned lemmas are identical to the
+    # uncached five-pass WordNet normalization used in the experiments.
+    return _lemmatize_cached(token, tuple(list_pos))
 
 def expand_contractions(text):
     text = re.sub("'m"," am",text)

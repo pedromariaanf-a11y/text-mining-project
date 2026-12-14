@@ -9,8 +9,12 @@ version04 - version03 + no_stopwords=False
 version05 - title + tfidf + logisticregression(c=2.0, class_weight=None, max_iter=1000) + 
             oof macro-f1 class multipliers   - best
 
-version06 - version05 + SelectKBest(chi2, k=100,000); Macro F1 slightly lower than version05 (under evaluation)
+version06 - version05 + SelectKBest(chi2, k=100,000); Macro F1 lower than version05; alternative retained, not selected
 
-version07* (not submitted) - version05 setup + lemmatized=False 
+version07a (not submitted) - version05 setup + lemmatized=False 
 
 version07 - version05 preprocessing + LinearSVC (C=[0.5, 1.0, 2.0], class_weight=[None, 'balanced'], max_iter=5000); 3-fold stratified CV; no OOF probability multipliers
+
+version08 - version05 with diff oof weights from final run {'country': 3.0, 'misc': 1.5000000000000002, 'pop': 0.6000000000000001, 'rap': 0.75, 'rb': 2.3, 'rock': 0.95}
+
+version09 - fold-safe multipliers, tf-idf fit inside each fold, so vectorize after getting the multipliers
